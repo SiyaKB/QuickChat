@@ -48,7 +48,7 @@ public class Login {
 
     }
 
-    void registerUser() {
+    String registerUser() {
         System.out.println("=========Register=========");
         System.out.println("Enter your username");
         String username = user.nextLine();
@@ -63,7 +63,7 @@ public class Login {
         if (checkPasswordComplexity(password)){
             System.out.println("Password captured successfully");
         }else {
-            System.out.println("Pssword incorrectly formatted; please ensure your password contains atleast 8 charecters, a capital letter,a number and a special charecter");
+            System.out.println("Password incorrectly formatted; please ensure your password contains atleast 8 charecters, a capital letter,a number and a special charecter");
         }
         
     
@@ -84,13 +84,13 @@ public class Login {
             System.out.println("Registration failed. Try again");
 
         }
-
+          return null;
     }
 
-    void loginUser() {
+    boolean loginUser() {
         if (userNameStore == null) {
             System.out.println("User not registred");
-            return;
+            return true;
         }
         System.out.println("=============Login==========");
         System.out.println("Enter your first name");
@@ -109,6 +109,9 @@ public class Login {
         } else {
             System.out.println("Login unsuccessful");
         }
+        return false;
 
-    }
+    } 
+    
+    
 }
