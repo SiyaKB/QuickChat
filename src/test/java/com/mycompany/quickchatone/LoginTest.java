@@ -107,7 +107,7 @@ public class LoginTest {
      * Test of loginUser method, of class Login.
      */
     @Test
-    public void testLoginUserTrue() {
+     public void testLoginUserTrue() {
         System.out.println("loginUser");
         Login instance = new Login();
         String username = "kyl_1";
