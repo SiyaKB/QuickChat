@@ -107,11 +107,18 @@ public class LoginTest {
      * Test of loginUser method, of class Login.
      */
     @Test
-    public void testLoginUser() {
+    public void testLoginUserTrue() {
         System.out.println("loginUser");
         Login instance = new Login();
-        instance.loginUser();
+        String username = "kyl_1";
+        String password = "Ch&&sec@ke99!";
+        String cellNum = "+27838968976";
+        boolean expResult= true;
+        boolean result= instance.loginUser();
+        assertEquals(expResult, result);        
+        
         
     }
-    
+   
 }
+  
