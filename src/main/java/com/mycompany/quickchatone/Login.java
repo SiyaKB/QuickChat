@@ -6,18 +6,15 @@ package com.mycompany.quickchatone;
 
 import java.util.Scanner;
 
-/**
- *
- * @author Student
- */
+//login class
 public class Login {
-
+    
     Scanner user = new Scanner(System.in);
-
+//decared variables to store the information from the user
     String userNameStore;
     String passwordStore;
     String cellNumStore;
-
+//method to check if the username fits the requirements
     boolean checkUserName(String username) {
         if (username.contains("_") && username.length() <= 5) {
             
@@ -27,7 +24,7 @@ public class Login {
         }
 
     }
-
+//method to check if the password fits the complexity requirements
     boolean checkPasswordComplexity(String password) {
         if (password.matches(".*[A-z].*") && password.matches(".*\\d.*") && password.matches(".*[^a-zA0-9].*") && password.length() >= 8) {
             return true;
@@ -36,7 +33,7 @@ public class Login {
         }
         return false;
     }
-
+//method to check if the cell phone number has an international code
     boolean checkCellPhoneNumber(String cellNum) {
         if (cellNum.matches("^\\+27[6-9][0-9]{8}$")) {
             
@@ -47,7 +44,7 @@ public class Login {
         return false;
 
     }
-
+//method to register the user
     String registerUser() {
         System.out.println("=========Register=========");
         System.out.println("Enter your username");
@@ -74,7 +71,7 @@ public class Login {
         }else{
             System.out.println("Invalid cellphone number or does not contain international code");
         }
-
+//Assigning the decared variables with secondary variables so that what ever is in the first variables itll refect on the other variables
         if (checkUserName(username) && checkPasswordComplexity(password) && checkCellPhoneNumber(cellNum)) {
             userNameStore = username;
             passwordStore = password;
@@ -86,8 +83,9 @@ public class Login {
         }
           return null;
     }
-
+//method to log in the user
     boolean loginUser() {
+        //check if user has inputed a user name for the login to continue
         if (userNameStore == null) {
             System.out.println("User not registred");
             return true;
