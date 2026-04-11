@@ -10,7 +10,7 @@ import java.util.Scanner;
 public class Login {
     
     Scanner user = new Scanner(System.in);
-//decared variables to store the information from the user
+//decared global variables
     String userNameStore;
     String passwordStore;
     String cellNumStore;
